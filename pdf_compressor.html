@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PDF Compressor</title>
+    <link rel="stylesheet" href="/pdf_compressor/css/pdf_compressor.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>PDF Compressor</h1>
+      <form id="pdfForm" enctype="multipart/form-data">
+        <div class="file-input-container">
+          <label for="fileInput">Select a PDF File:</label>
+          <input
+            type="file"
+            id="fileInput"
+            name="file"
+            accept=".pdf"
+            required
+          />
+        </div>
+
+        <div class="compression-options">
+          <label for="compressionOption">Select Compression Level:</label>
+          <select id="compressionOption" name="compressionOption">
+            <option value="low">Low (85% quality, 15% compression)</option>
+            <option value="recommended" selected>
+              Recommended (65% quality, 35% compression)
+            </option>
+            <option value="extreme">
+              Extreme (50% quality, 50% compression)
+            </option>
+          </select>
+        </div>
+
+        <button type="submit" id="compressBtn">Compress PDF</button>
+      </form>
+
+      <div id="status" class="status">
+        <div class="circle" id="circle"></div>
+        <p id="statusText">Starting...</p>
+      </div>
+    </div>
+
+    <script src="/pdf_compressor/js/pdf_compressor.js"></script>
+  </body>
+</html>
