@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from fastapi import FastAPI, UploadFile, File, HTTPException, Form
 from fastapi.responses import StreamingResponse
 from fastapi.middleware.cors import CORSMiddleware
@@ -17,6 +19,13 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+# ✅ Serve current folder as static (CSS/JS)
+app.mount("/static", StaticFiles(directory="."), name="static")
+
+# ✅ Serve the HTML page on "/"
+@app.get("/")
+def home():
+    return FileResponse("pdf_compressor.html")
 
 
 def compress_pdf(file_path: str, compression_type: str) -> str:
@@ -187,3 +196,4 @@ if __name__ == "__main__":
 
     print("Debug: Starting PDF Compressor backend on http://127.0.0.1:8500")
     uvicorn.run(app, host="127.0.0.1", port=8500)
+
